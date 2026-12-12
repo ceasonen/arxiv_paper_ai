@@ -7,7 +7,7 @@
   <meta name="description" content="A daily arXiv catalog for AI research. Find new papers, save a reading list, and download the originals.">
   <title>Paper Radar · Daily AI research</title>
   <link rel="stylesheet" href="./vendor/tabler/tabler.min.css">
-  <link rel="stylesheet" href="./theme.css?v=reading-desk">
+  <link rel="stylesheet" href="./theme.css?v=sky-desk">
   <script type="module" src="./app.js?v=fetch-markdown"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
         <a class="navbar-brand fw-bold" href="./">Paper Radar</a>
         <nav class="navbar-nav flex-row gap-3 ms-auto" aria-label="Project links">
           <a class="nav-link px-0" href="https://ceasonen.github.io/">Cheng Chen</a>
-          <a class="nav-link px-0" href="https://github.com/ceasonen/arxiv_paper_ai">GitHub</a>
+          <a class="nav-link px-0" href="https://github.com/ceasonen/arxiv_paper_ai">☆ GitHub</a>
         </nav>
       </div>
     </header>
@@ -33,6 +33,22 @@
                   <div class="col-md">
                     <h1 class="page-title">Daily AI papers</h1>
                     <p class="mb-0">Find AI papers on arXiv by topic, author, or institution.</p>
+                    <div class="shortcuts d-flex flex-wrap gap-2 mt-3" aria-label="Try a search">
+                      <button class="btn btn-sm">Diffusion</button>
+                      <button class="btn btn-sm">Multimodal</button>
+                      <button class="btn btn-sm">Robotics</button>
+                    </div>
+                    <script>
+                      document.querySelector('.shortcuts').addEventListener('click', event => {
+                        if (!event.target.matches('button')) return;
+                        const field = document.getElementById('search');
+                        document.querySelector('[data-mode="all"]')?.click();
+                        field.value = event.target.textContent;
+                        field.dispatchEvent(new Event('input', {bubbles:true}));
+                        field.scrollIntoView({block:'center'});
+                        field.focus({preventScroll:true});
+                      });
+                    </script>
                   </div>
                   <div class="col-md-auto">
                     <div class="card release-card">

@@ -36,3 +36,25 @@ body { font-family: var(--tblr-font-sans-serif); }
   .radar-masthead .page-title { font-size: 2.8rem; }
   .navbar .nav-link { font-size: .78rem; }
 }
+
+
+/* Reading desk · cool paper, navy ink and a radar sweep */
+body {background:linear-gradient(145deg,#d7ecf8,transparent 46%),#f4f6f8 fixed}
+.page .navbar {background:#ffffffdc;backdrop-filter:blur(16px);box-shadow:0 1px 0 #18385815}
+.card.radar-masthead {isolation:isolate;position:relative;border:1px solid #fff;border-radius:22px;
+ background:linear-gradient(115deg,#ffffffed,#d5edfbdb);box-shadow:0 10px 32px #2851770d}
+.radar-masthead::before {content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:repeating-radial-gradient(circle at 81% 50%,transparent 0 35px,#2577b422 36px 37px),conic-gradient(from 25deg at 81% 50%,#188ec22b,transparent 65deg);
+ mask-image:linear-gradient(90deg,transparent 32%,black)}
+.radar-masthead .page-title {color:#123e60}
+.radar-masthead .release-card {background:#ffffffd9;border-radius:16px;box-shadow:0 6px 22px #1848680d}
+.page .card:not(.radar-masthead) {border-radius:16px}
+#entries .card {box-shadow:0 4px 16px #1f486609;border:1px solid #dfe9ef}
+#entries .card:hover {border-color:#88afcb;box-shadow:0 6px 20px #1f486614}
+#entries [data-paper="title"] {color:#143a55;line-height:1.23;text-wrap:pretty}
+.page :is(.btn,.form-select,.form-control) {border-radius:10px}
+@media(max-width:600px){.radar-masthead::before{opacity:.42}}
+
+
+.shortcuts .btn {background:#fff9;color:#245376;border:1px solid #aacadb;border-radius:20px}
+.shortcuts .btn:hover {background:white}
