@@ -9,6 +9,15 @@ mkdir -p dist/data
 cp web/index.html web/app.js web/paper-tools.mjs web/theme.css dist/
 cp -R web/vendor web/fonts dist/
 
+# UI releases reuse the latest published data, even on arXiv holidays.
+# Scheduled and manual runs still fetch and publish new papers.
+if [[ "${GITHUB_EVENT_NAME:-}" == push ]] && git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+  git fetch --depth=1 origin "refs/heads/$branch"
+  git show FETCH_HEAD:catalog.json > "$catalog"
+  python3 -c 'import json, sys; data=json.load(open(sys.argv[1])); sys.exit(0 if data.get("papers") and data.get("source_date") else 1)' "$catalog"
+  exit 0
+fi
+
 if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
   git fetch --depth=1 origin "refs/heads/$branch"
   git worktree add --detach "$archive" FETCH_HEAD
